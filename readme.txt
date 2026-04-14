@@ -52,7 +52,7 @@ To the lower left is a tall rectangle, where the structure of your .hdf5 file wi
 ---Variable Plot Window---
 The large section on the right will display properties of selected variables, and plot them if they are large than a single point.
 
-*****Viewer*****
+*****Compare*****
 ---Select Folder Button---
 As above. You do not need to load the folder again when switching between tabs.
 
