@@ -35,7 +35,7 @@ class HDF5Viewer:
         self.current_file = None
 
         self.setup_tabs()
-
+        self.cbar = None
     # =====================================================
     # TABS
     # =====================================================
@@ -226,7 +226,14 @@ class HDF5Viewer:
             data = dataset[()]
             
             self.ax.clear()
+
+            # REMOVE OLD COLORBAR
+            self.figure.clear()
+            self.ax = self.figure.add_subplot(111)
+            self.cbar = None
+
             self.preview_text.delete("1.0", tk.END)
+            
             
             # ==================================================
             # NORMALISE DATA SHAPE
@@ -271,7 +278,7 @@ class HDF5Viewer:
                 ):
 
                 im = self.ax.imshow(data, aspect='auto')
-                self.figure.colorbar(im, ax=self.ax)
+                self.cbar = self.figure.colorbar(im, ax=self.ax)
                 
                 self.ax.set_title(path)
                 self.canvas.draw()
